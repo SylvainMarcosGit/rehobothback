@@ -17,6 +17,7 @@ class FormationResource extends JsonResource
             'theme'       => $this->theme,
             'title'       => $this->title,
             'subtitle'    => $this->subtitle,
+            'description' => $this->description,
             'color'       => $this->color,
             'colorDark'   => $this->color_dark,
             'gradient'    => $this->gradient,

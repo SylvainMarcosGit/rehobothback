@@ -54,6 +54,11 @@ Route::middleware('auth:sanctum')->group(function () {
 
     Route::get('admin/dashboard', [DashboardController::class, 'index']);
 
+    // Formations (CRUD — les couleurs restent figées par la charte côté serveur)
+    Route::post('formations', [FormationController::class, 'store']);
+    Route::put('formations/{id}', [FormationController::class, 'update']);
+    Route::delete('formations/{id}', [FormationController::class, 'destroy']);
+
     // Inscriptions (gestion)
     Route::get('registrations', [RegistrationController::class, 'index']);
     Route::get('registrations/{registration}', [RegistrationController::class, 'show']);

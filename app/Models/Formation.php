@@ -11,7 +11,7 @@ class Formation extends Model
     public $incrementing = false;
 
     protected $fillable = [
-        'id', 'day', 'day_short', 'time', 'theme', 'title', 'subtitle',
+        'id', 'day', 'day_short', 'time', 'theme', 'title', 'subtitle', 'description',
         'color', 'color_dark', 'gradient', 'badge_accent', 'sort_order',
     ];
 
