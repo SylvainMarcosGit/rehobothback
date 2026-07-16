@@ -46,11 +46,12 @@ class VideoController extends Controller
     public function update(Request $request, Video $video)
     {
         $data = $request->validate([
-            'title'    => ['sometimes', 'string', 'max:255'],
-            'duration' => ['sometimes', 'string', 'max:50'],
-            'url'      => ['nullable', 'string', 'max:1000'],
-            'views'    => ['sometimes', 'integer', 'min:0'],
-            'date'     => ['sometimes', 'string', 'max:50'],
+            'formation_id' => ['sometimes', 'exists:formations,id'],
+            'title'        => ['sometimes', 'string', 'max:255'],
+            'duration'     => ['sometimes', 'string', 'max:50'],
+            'url'          => ['nullable', 'string', 'max:1000'],
+            'views'        => ['sometimes', 'integer', 'min:0'],
+            'date'         => ['sometimes', 'string', 'max:50'],
         ]);
 
         $video->update($data);
