@@ -50,7 +50,11 @@ class RegistrationController extends Controller
         $query = Registration::query()->latest('id');
 
         if ($request->filled('formation_id')) {
-            $query->where('formation_id', $request->input('formation_id'));
+            $formationId = (string) $request->input('formation_id');
+            $query->where(function ($q) use ($formationId) {
+                $q->where('formation_id', $formationId)
+                    ->orWhereJsonContains('formation_ids', $formationId);
+            });
         }
 
         if ($request->filled('per_page')) {
@@ -68,13 +72,19 @@ class RegistrationController extends Controller
             'email'        => ['required', 'email', 'max:255'],
             'telephone'    => ['nullable', 'string', 'max:50'],
             'formation_id' => ['required', 'exists:formations,id'],
+            'formation_ids' => ['sometimes', 'array', 'min:1'],
+            'formation_ids.*' => ['distinct', 'exists:formations,id'],
             'eglise'       => ['nullable', 'string', 'max:255'],
             // Photo envoyée en multipart/form-data : validée nativement comme image.
             'photo'        => ['nullable', 'image', 'mimes:jpeg,jpg,png,webp,gif', 'max:5120'],
         ]);
 
+        $formationIds = array_values(array_unique(array_map('strval', $data['formation_ids'] ?? [$data['formation_id']])));
+
         $data['date'] = now()->toDateString();
         $data['badge_downloaded'] = false;
+        $data['formation_id'] = $data['formation_id'] ?? $formationIds[0];
+        $data['formation_ids'] = $formationIds;
         $data['photo'] = $request->hasFile('photo')
             ? $request->file('photo')->store('registrations', 'public')
             : null;
@@ -108,10 +118,17 @@ class RegistrationController extends Controller
             'email'            => ['sometimes', 'email', 'max:255'],
             'telephone'        => ['nullable', 'string', 'max:50'],
             'formation_id'     => ['sometimes', 'exists:formations,id'],
+            'formation_ids'    => ['sometimes', 'array', 'min:1'],
+            'formation_ids.*'  => ['distinct', 'exists:formations,id'],
             'eglise'           => ['nullable', 'string', 'max:255'],
             'badge_downloaded' => ['sometimes', 'boolean'],
             'photo'            => ['nullable', 'string', 'max:'.self::PHOTO_MAX_CHARS],
         ]);
+
+        if (array_key_exists('formation_ids', $data)) {
+            $data['formation_ids'] = array_values(array_unique(array_map('strval', $data['formation_ids'])));
+            $data['formation_id'] = $data['formation_id'] ?? $data['formation_ids'][0];
+        }
 
         // Nouvelle photo en data URL : on stocke le fichier et on supprime l'ancien.
         if (array_key_exists('photo', $data) && Str::startsWith((string) $data['photo'], 'data:image/')) {

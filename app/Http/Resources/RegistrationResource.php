@@ -17,6 +17,7 @@ class RegistrationResource extends JsonResource
             'email'           => $this->email,
             'telephone'       => $this->telephone,
             'formationId'     => $this->formation_id,
+            'formationIds'    => $this->formation_ids ?? [$this->formation_id],
             'eglise'          => $this->eglise,
             'date'            => $this->date,
             'badgeDownloaded' => $this->badge_downloaded,
