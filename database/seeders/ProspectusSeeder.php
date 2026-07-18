@@ -6,7 +6,7 @@ use App\Models\Formation;
 use Illuminate\Database\Seeder;
 
 /**
- * Aligne les 5 formations existantes sur le prospectus officiel (vouvoiement +
+ * Aligne les formations existantes sur le prospectus officiel (vouvoiement +
  * libellés exacts des classes). Idempotent et non destructif : met à jour les
  * champs texte et remplace les niveaux, SANS toucher aux inscriptions, vidéos
  * ni publications.
