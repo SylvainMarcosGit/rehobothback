@@ -106,5 +106,28 @@ class ProspectusSeeder extends Seeder
                 ]);
             }
         }
+
+        // Programme mensuel Fit & Faith — créé s'il n'existe pas (identité charte).
+        $fitFaith = Formation::updateOrCreate(
+            ['id' => 'fit-faith'],
+            [
+                'day'          => 'Dernier vendredi du mois',
+                'day_short'    => 'F&F',
+                'time'         => '19h30 – 22h00',
+                'theme'        => 'Fit & Faith',
+                'title'        => 'Réussir avec Dieu dans sa santé et son hygiène corporelle',
+                'subtitle'     => 'Santé & Hygiène corporelle',
+                'description'  => 'Prenez soin de votre corps, temple du Saint-Esprit : nutrition, diététique et remise en forme selon la sagesse de Dieu. Tous les derniers vendredis du mois.',
+                'color'        => '#1e3a8a',
+                'color_dark'   => '#14275f',
+                'gradient'     => 'linear-gradient(135deg, #0a1533, #14275f, #1e3a8a)',
+                'badge_accent' => '#d4af37',
+                'sort_order'   => 5,
+            ]
+        );
+        $fitFaith->levels()->delete();
+        foreach ([['001', 'Nutrition'], ['101', 'Diététique divine'], ['201', 'Fitness']] as $i => [$code, $label]) {
+            $fitFaith->levels()->create(['code' => $code, 'label' => $label, 'sort_order' => $i]);
+        }
     }
 }
